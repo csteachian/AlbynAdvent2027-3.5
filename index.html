@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent Calendar 2027 - 3.5</title>
+<style>
+  :root {
+    --bg: #14213d; --bg2: #0b1428; --door: #b3202f; --door-edge: #7d1420;
+    --gold: #f4c95d; --paper: #fff7e6; --ink: #2b2b2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--paper);
+    font-family: Georgia, "Times New Roman", serif;
+    /* background: radial-gradient(circle at 50% 0%, var(--bg), var(--bg2));*/
+    background-image: url("1.jpg");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  background-size: cover;
+  }
+  header { text-align: center; padding: 2rem 1rem 1rem; }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); color: var(--gold); letter-spacing: .04em; }
+  header p { margin: .5rem 0 0; opacity: .85; }
+  #testBanner {
+    display: none; margin: 1rem auto 0; max-width: 32rem; padding: .5rem 1rem;
+    background: var(--gold); color: var(--ink); border-radius: 8px; font: 600 .9rem system-ui, sans-serif;
+  }
+  .grid {
+    max-width: 960px; margin: 1.5rem auto 3rem; padding: 0 1rem;
+    display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+  .cell { position: relative; aspect-ratio: 1; perspective: 700px; }
+  .behind {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .35rem; text-align: center; padding: .5rem; border-radius: 8px;
+    background: var(--paper); color: var(--ink); box-shadow: inset 0 0 12px rgba(0,0,0,.25);
+  }
+  .behind .emoji { font-size: 2rem; }
+  .behind a { color: var(--door); font: 600 .85rem system-ui, sans-serif; }
+  .door {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 3px solid var(--door-edge); border-radius: 8px;
+    background: linear-gradient(145deg, #d12a3c, var(--door)); color: var(--gold);
+    font: 700 2.2rem Georgia, serif; cursor: pointer; transform-origin: left center;
+    transition: transform .8s ease; box-shadow: 0 4px 10px rgba(0,0,0,.4);
+  }
+  .door::after { content: ""; position: absolute; right: 10px; top: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  .door:hover:not(:disabled) { filter: brightness(1.1); }
+  .door.ok { background: linear-gradient(145deg, #2e9e5b, #1f7a44); border-color: #155a31; }
+.behind .name { font-size: .95rem; }
+.behind .x { color: #d11a2a; font: 700 2rem system-ui, sans-serif; line-height: 1; }
+  .door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .cell.open .door { transform: rotateY(-110deg); pointer-events: none; }
+  .door.locked { background: linear-gradient(145deg, #5b6275, #444a5c); border-color: #343a49; color: #c4c9d6; cursor: not-allowed; }
+  .door.locked::before { content: "🔒"; position: absolute; left: 8px; top: 6px; font-size: .9rem; }
+  .door.shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  #toast {
+    position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 150%); transition: transform .3s;
+    background: var(--paper); color: var(--ink); padding: .7rem 1.2rem; border-radius: 8px;
+    font: 600 .95rem system-ui, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  }
+  #toast.show { transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .door { transition: none; } .door.shake { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Advent Calendar 2027 - 3.5</h1>
+  <p>A new door opens every day until Christmas Eve.</p>
+  <div id="testBanner"></div>
+</header>
+
+<main class="grid" id="grid"></main>
+<iframe
+  style="display:block; max-width:960px; width:calc(100% - 2rem); margin:0 auto 3rem; border-radius:12px; border:0;"
+  src="https://open.spotify.com/embed/playlist/63s7ZQjPMq7TGtUbm0jw9k"
+  height="152"
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+  loading="lazy"
+  title="Christmas playlist">
+</iframe>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Settings ---------- */
+// Where each door leads. Change this to match your site's page names.
+const dayPageUrl = (day) => `${day}/${day}.html`;
+// Optional per-day emoji shown behind the door.
+const emojis = ["🎄","⭐","🎁","🔔","❄️","🦌","🕯️","🍪","⛄","🧦","🎅","🍬","🧣","🎶","🌟","🥛","🍊","🧤","🛷","🎀","☃️","🍷","🕊️","🌙"];
+const names = [
+"Marion-May",
+"Isaiah",
+"EXTRA",
+"Sophia",
+"Omas",
+"Tishya",
+"Boyin",
+"EXTRA",
+"Logan",
+"Tejesh",
+"Evelyn",
+"Austin",
+"Anastasiia",
+"Shane",
+"Sophia",
+"Ayyub",
+"Melody",
+"EXTRA",
+"Jane",
+"Alfred",
+"EXTRA",
+"Harris",
+"EXTRA",
+"Aiden"];
+
+/* ---------- Work out "today" ---------- */
+const params = new URLSearchParams(location.search);
+
+// Test bypasses:
+//   ?unlock=all          -> every door can be opened
+//   ?date=2026-12-10     -> pretend today is that date
+let unlockAll = params.get("unlock") === "all";
+let now = new Date();
+const fake = params.get("date");
+if (fake && /^\d{4}-\d{2}-\d{2}$/.test(fake)) {
+  const [y, m, d] = fake.split("-").map(Number);
+  now = new Date(y, m - 1, d);
+}
+
+// Doors unlock by date during December; before December everything is locked.
+const isDecember = now.getMonth() === 11;
+const today = isDecember ? now.getDate() : 0;
+const canOpen = (day) => unlockAll || day <= today;
+
+const banner = document.getElementById("testBanner");
+if (unlockAll || fake) {
+  banner.style.display = "block";
+  banner.textContent = unlockAll
+    ? "Test mode: all doors unlocked"
+    : "Test mode: pretending today is " + now.toDateString();
+}
+
+/* ---------- Remember opened doors (per browser) ---------- */
+const STORE_KEY = "advent-opened";
+let opened = new Set();
+try { opened = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch (e) {}
+function saveOpened() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...opened])); } catch (e) {}
+}
+
+/* ---------- Toast ---------- */
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+/* ---------- Behind-the-door content ---------- */
+// ok: true = page exists, false = page missing, null = still checking
+function setBehind(behind, day, ok) {
+  behind.textContent = "";
+  const name = document.createElement("strong");
+  name.className = "name";
+  name.textContent = names[day - 1];
+  if (ok === false) {
+    const x = document.createElement("span");
+    x.className = "x";
+    x.textContent = "✗";
+    x.title = "No page yet";
+    behind.append(x, name);
+    return;
+  }
+  const emoji = document.createElement("span");
+  emoji.className = "emoji";
+  emoji.textContent = emojis[day - 1];
+  behind.append(emoji, name);
+  if (ok === true) {
+    const link = document.createElement("a");
+    link.href = dayPageUrl(day);
+    link.textContent = "Open page →";
+    behind.appendChild(link);
+  }
+}
+
+// Does the day's page exist on the server?
+async function pageExists(url) {
+  try {
+    const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* ---------- Build the doors ---------- */
+const grid = document.getElementById("grid");
+for (let day = 1; day <= 24; day++) {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+
+  const behind = document.createElement("div");
+  behind.className = "behind";
+  setBehind(behind, day, null);
+
+  const door = document.createElement("button");
+  door.type = "button";
+  door.className = "door";
+  door.textContent = day;
+  door.setAttribute("aria-label", `Door ${day}`);
+
+  const unlocked = canOpen(day);
+  if (!unlocked) door.classList.add("locked");
+
+  door.addEventListener("click", () => {
+    if (!canOpen(day)) {
+      door.classList.remove("shake");
+      void door.offsetWidth; // restart animation
+      door.classList.add("shake");
+      showToast(`Door ${day} isn't ready yet. Come back on ${day} December!`);
+      return;
+    }
+    cell.classList.add("open");
+    opened.add(day);
+    saveOpened();
+  });
+
+  if (opened.has(day) && unlocked) cell.classList.add("open");
+
+  cell.append(behind, door);
+  grid.appendChild(cell);
+}
+
+// Check each day's page, then colour the door and fill in the link or red X.
+for (let day = 1; day <= 24; day++) {
+  pageExists(dayPageUrl(day)).then((ok) => {
+    const cell = grid.children[day - 1];
+    setBehind(cell.querySelector(".behind"), day, ok);
+    if (ok && canOpen(day)) cell.querySelector(".door").classList.add("ok");
+  });
+}
+</script>
+</body>
+</html>
