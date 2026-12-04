@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{ background-image:url('Frosty Ice Frame Poster.webp');}
+        
+            h1{ color: white;
+                font-size: 100px;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                padding: 15px 35px;
+                background-color: rgb(42, 197, 236);
+                width: fit-content;
+                border-radius: 25px;
+                border: 3px solid white;
+            }
+             
+            div {
+            display: flex;
+            justify-content: center;
+            }
+
+            p{
+                background-color:rgb(64, 210, 230);
+                width: fit-content;
+                border-radius: 25px;
+                color: azure;
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+                padding: 15px 35px;
+                font-size: 17px;
+                border: 3px solid white;
+            }
+
+    </style>
+
+    <title> 
+        day 20 - advent calendar
+    </title>
+
+    <button id="start" style="width: 450px; height: 250px; position: fixed; top: 70px; left: 50px; background-color: rgb(69, 190, 247);   border: 3px solid white; 
+    color: white; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; font-size: 60px";>
+       Get in the christmas spirit!!!!!
+    </button>
+<audio id="bgm" src="vibehorn-christmas-celebration-638995.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+
+
+    </head>
+
+    <body>
+        <div>
+             <h1>
+                Day 20!!!
+            </h1>
+        </div>
+        <img src="artsybee-christmas-2931843_1920.png" alt="supercool santa skating" width="500px" height="450px" style=" position: fixed; left: 200px; bottom: 135px;";>
+        <img src="tanrica-christmas-reindeer-skating-10015614_1920.png" alt="supercool reindeer skating" width="750px" style="position: fixed; right: 150px; bottom: 200px"; >
+        <p style="position: fixed; left: 100px; bottom: 20px";>
+            joke of the day! <br>
+    Why did the snowman enter the Winter Carnival talent show?<br>
+
+    Because he wanted to show off his cool moves! 
+        </p>
+        <p style="position: fixed; right: 150px; bottom: 20px";>
+           Step into a magical Winter Carnival on Ice,<br>
+            where the world transforms into a sparkling winter wonderland!<br>
+             Enjoy exciting ice skating, amazing ice sculptures,<br>
+              fun carnival games and delicious winter treats.<br>
+               Colourful lights shine across the ice while cheerful music fills the air,<br>
+                creating a wonderful atmosphere for everyone. <br>
+                Whether you're skating with friends,<br>
+                 enjoying the snowy decorations or warming up with a hot chocolate,<br>
+                  there's something for everyone to enjoy.
+        </p>
+        <a href="index.html" style="position: fixed; bottom: 20px; left: 47%; transform: translateX(-50%); background-color: rgb(108, 199, 235); color: beige; font-family: Verdana, Geneva, Tahoma, sans-serif; font-size: 20px; font-weight: bold; text-decoration: none; padding: 15px 30px; border-radius: 25px; border: 3px solid beige;">
+            ← see you tommorrow!!!!!!!!
+        </a>
+        </body>
+</html>
+ 
