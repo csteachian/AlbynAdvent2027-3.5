@@ -1,0 +1,68 @@
+body	{
+		 background-image: url("xmas space station 1.jpg");
+		 }
+		 
+h1		{font-size: 30pt;}
+#info2 h1 { font-size: 25pt; }
+div		{
+		 background-color: #8fffbc;
+		 height: 230px;
+		 width: 450px;
+		 font-family: Monospace;
+		 text-align: center;
+		 border-radius: 10px;
+		 }
+#middle {
+	text-align: center;
+	height: 135px;
+	
+}
+#middle h1 {font-size: 35pt;}
+#screen {
+
+	position: absolute;
+	top: 250px;
+	left: 870px;
+	
+}
+#joke {
+	position: absolute;
+	top: 650px;
+	left: 870px;
+	height: 140px
+}
+
+
+#info2 {
+	font-size: 14pt;
+	height: 515px;
+	position: absolute;
+	left: 70pt;
+	top: 230px; 
+}
+
+#audio {position: absolute;
+		top: 750px;
+		left: 70pt;
+		background-color: #00000000;
+}
+
+#earth	{
+	
+		position: absolute;
+		 right: 20px;
+		 top: 250px; 
+		 size: 200pt;
+		 border-radius: 10pt;
+		 width: 550;
+}
+#holy	{
+		 position: absolute;
+		 top: 2px;
+		 width: 100%;
+		 height: 400;
+		}
+		
+		
+		
+		
