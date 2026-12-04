@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="day16.css">
+  <meta charset="UTF-8">
+  <title>Day 16</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .two-image-stripes {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    
+    .white-stripes {
+      -webkit-mask-image: repeating-linear-gradient(
+        225deg,
+        #000 0vw,
+        #000 3vw,
+        transparent 3vw,
+        transparent 6vw
+      );
+      mask-image: repeating-linear-gradient(
+        225deg,
+        #000 0vw,
+        #000 3vw,
+        transparent 3vw,
+        transparent 6vw
+      );
+      z-index: -2;
+    }
+
+     .santa-img {
+  position: absolute !important;
+  top: 130px !important;
+  right: 250px !important;
+  left: auto !important; 
+  width: 400px !important;
+  height: 400px !important;
+  object-fit: contain;
+  z-index: 5;
+  }
+   #start {
+    position: relative;
+    z-index: 10;
+   }
+  </style>
+</head>
+<body>
+
+  <div class="two-image-stripes">
+    
+    <img src="image_649cb4a6.jpg" class="bg-layer" alt="">
+    <img src="image_a8ae749e.jpg" class="bg-layer white-stripes" alt="">
+  </div>
+
+
+ <h1 id="Day">Day 16</h1>
+ <a href="index.html">
+ <h1 id="home">DO NOT click me</h1>
+ </a>
+ <h1 id="fact"> By 2050, There's a Good chance your Turkey was never alive in the first Place</h1>
+
+<div class="Img2">
+  <img src="futuristic-christmas-celebration-concept (1).png" class="santa-img">
+</div>
+<button id="start">Music Time</button>
+<audio id="bgm" src="XmasMusic.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+<button class="speech-bubble" id="jokeBtn" onclick="tryPunchline()">
+  Why did I start taking music lessons?
+</button>
+
+<script>
+  const missLines = [
+    "Ho, ho, no! Try clicking again...",
+    "Not yet! Santa's still warming up his vocal cords.",
+    "Nope! You're on the naughty list for guessing early.",
+    "Keep trying! The elves haven't written the ending yet.",
+    "Almost! Give Santa's belly another tap."
+  ];
+
+  let lastIndex = -1; 
+function tryPunchline() {
+  const btn = document.getElementById("jokeBtn");
+
+  if (Math.random() < 1 / 7) {
+    btn.innerHTML = "So I could improve My w<strong>rap</strong> skills! ";
+    btn.disabled = true;
+  } else {
+    let randomIndex;
+
+    do {
+      randomIndex = Math.floor(Math.random() * missLines.length);
+    } while (randomIndex === lastIndex && missLines.length > 1);
+
+    lastIndex = randomIndex;
+    btn.textContent = missLines[randomIndex];
+  }
+}
+    
+  
+</script>
+
+
+<img src="mickeylit-ai-generated-8406425.png" id="img2" style="height:400pt 
+; width:250pt;">
+<body>
+
+  <div class="two-image-stripes"></div>
+
+</body>
+</html>
