@@ -1,0 +1,112 @@
+<html>
+	<head>
+		<link rel="stylesheet" href="xmas.css"> 
+	<title>
+		Advent Calendar: Day 1
+	</title>
+	</head>
+	
+		<body>
+				  <div class="snowflake-area"></div>
+			<audio controls>
+			<source src="time.mp3" type="audio/mp3">
+			</audio>
+			
+			<div>
+			<div style="width: 50px"></div>
+				<div>
+				<img src="KeyG.jpeg" alt="">
+				</div>
+				<div>
+				<img src="CastleF.webp" alt="">
+				</div>
+				<div style="width: 50px"></div>
+			</div>
+			
+			<div>
+				<div>
+				<img src="JailC.webp" alt="">
+				</div>
+				<div>
+				<img src="List.webp" alt="" >
+				</div>
+				<div>
+				<img src="JailG.jpeg" alt="">
+				</div>
+			</div>
+			
+			<div>
+			 <div>
+			 <img src="CastleG.webp" alt="" >
+			 </div>
+		<div>
+			<img src="one.webp">
+		</div>	
+			 <div>
+			 <img src="KeyC.webp" alt="" >
+			 </div>
+			</div>
+			
+			<div>
+			<div style="width: 150px"></div>
+			 <div>
+			 <img src="KeyF.webp" alt="">
+			 </div>
+			 <div>
+			 <img src="JailF.webp" alt="" >
+			 </div>
+			<div style="width: 150px"></div>
+			</div>
+			
+			<div>
+			<img src="CastleC.webp" alt="" >
+			</div>
+			
+
+		
+		
+		<p> What is the best Chritmas present in the world?      
+		   a broken drum - you just can't beat it!!! </p>	
+		   
+		   
+		  
+		  <script>
+		  const getSnowflakeCount = () => {
+	let width = window.screen.width;
+
+	if (width < 768) return 1000;
+	if (width < 1024) return 1500;
+
+	return 2000;
+};
+
+const letItSnow = () => {
+	const snowflakeArea = document.querySelector(".snowflake-area");
+
+	for (let i = 0; i < getSnowflakeCount(); i++) {
+		const snowflake = document.createElement("div");
+		snowflake.classList.add("snowflake");
+
+		const randomSize = Math.random() * 4 + 1;
+		const randomDuration = Math.random() * 11 + 4;
+		const randomXPosition = Math.random() * 100;
+		const randomDelay = Math.random() * 6;
+		const randomOpacity = Math.random() * 0.2 + 0.4;
+
+		snowflake.style.left = `${randomXPosition}%`;
+		snowflake.style.animationDuration = `${randomDuration}s`;
+		snowflake.style.width = `${randomSize}px`;
+		snowflake.style.animationDelay = `${randomDelay}s`;
+		snowflake.style.opacity = `${randomOpacity}`;
+
+		snowflakeArea.appendChild(snowflake);
+	}
+};
+
+letItSnow();
+
+		  
+		  </script>
+		</body>
+		
+</html>
