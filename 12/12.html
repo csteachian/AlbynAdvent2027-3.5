@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<style>
+    <!--NOT AI ME TOOK FROM WEBSITE-->
+  #snowflakeContainer {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    display: none;}
+
+  .snowflake {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    background-color: #FFFFFF;
+    user-select: none;
+    z-index: 1000;
+    pointer-events: none;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+  }
+</style>
+<div id="snowflakeContainer" aria-hidden="true">
+  <span class="snowflake"></span>
+</div>
+
+<script>
+  // Array to store our Snowflake objects
+  let snowflakes = [];
+
+  // Global variables to store our browser's window size
+  let browserWidth;
+  let browserHeight;
+
+  // Specify the number of snowflakes you want visible
+  let numberOfSnowflakes = 100;
+
+  // Flag to reset the position of the snowflakes
+  let resetPosition = false;
+
+  // The element that holds all of our snowflakes
+  let snowflakeContainer;
+
+  // Keep track of the animation loop and when its last frame ran
+  let animationID = null;
+  let previousTime;
+
+  // At 60 frames per second, one frame lasts about 16.67 milliseconds
+  let frameDuration = 1000 / 60;
+
+  // Handle accessibility
+  let enableAnimations = false;
+  let reduceMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Handle animation accessibility preferences
+  function setAccessibilityState() {
+    enableAnimations = !reduceMotionQuery.matches;
+    updateAnimationState();
+  }
+
+  //
+  // It all starts here...
+  //
+  function setup() {
+    generateSnowflakes();
+    setAccessibilityState();
+
+    reduceMotionQuery.addEventListener("change", setAccessibilityState);
+    document.addEventListener("visibilitychange", updateAnimationState);
+    window.addEventListener("resize", setResetFlag);
+  }
+
+  //
+  // Constructor for our Snowflake object
+  //
+  class Snowflake {
+    constructor(element, speed, xPos, yPos) {
+      // set initial snowflake properties
+      this.element = element;
+      this.speed = speed;
+      this.xPos = xPos;
+      this.yPos = yPos;
+      this.scale = 1;
+
+      // declare variables used for snowflake's motion
+      this.counter = 0;
+      this.sign = Math.random() < 0.5 ? 1 : -1;
+
+      // setting an initial opacity and size for our snowflake
+      this.element.style.opacity = (0.1 + Math.random()) / 3;
+    }
+
+    // The function responsible for actually moving our snowflake
+    update(delta) {
+      // using some trigonometry to determine our x and y position
+      this.counter += (this.speed / 5000) * delta;
+      this.xPos += (this.sign * this.speed * Math.cos(this.counter) * delta) / 40;
+      this.yPos += (Math.sin(this.counter) / 40 + this.speed / 30) * delta;
+      this.scale = 0.5 + Math.abs((10 * Math.cos(this.counter)) / 20);
+
+      // setting our snowflake's position
+      setTransform(
+        Math.round(this.xPos),
+        Math.round(this.yPos),
+        this.scale,
+        this.element
+      );
+
+      // if snowflake goes below the browser window, move it back to the top
+      if (this.yPos > browserHeight) {
+        this.yPos = -50;
+      }
+    }
+  }
+
+  //
+  // A performant way to set your snowflake's position and size
+  //
+  function setTransform(xPos, yPos, scale, el) {
+    el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0) scale(${scale}, ${scale})`;
+  }
+
+  //
+  // The function responsible for creating the snowflakes
+  //
+  function generateSnowflakes() {
+    // get our snowflake element from the DOM and store it
+    let originalSnowflake = document.querySelector(".snowflake");
+
+    // access our snowflake element's parent container
+    snowflakeContainer = originalSnowflake.parentNode;
+
+    // get our browser's size
+    browserWidth = document.documentElement.clientWidth;
+    browserHeight = document.documentElement.clientHeight;
+
+    // create each individual snowflake
+    for (let i = 0; i < numberOfSnowflakes; i++) {
+      // clone our original snowflake and add it to snowflakeContainer
+      let snowflakeClone = originalSnowflake.cloneNode(true);
+      snowflakeContainer.appendChild(snowflakeClone);
+
+      // set our snowflake's initial position and related properties
+      let initialXPos = getPosition(50, browserWidth);
+      let initialYPos = getPosition(50, browserHeight);
+      let speed = 5 + Math.random() * 40;
+
+      // create our Snowflake object
+      let snowflakeObject = new Snowflake(
+        snowflakeClone,
+        speed,
+        initialXPos,
+        initialYPos
+      );
+      snowflakes.push(snowflakeObject);
+    }
+
+    // remove the original snowflake because we no longer need it visible
+    snowflakeContainer.removeChild(originalSnowflake);
+  }
+
+  //
+  // Start or stop the snow based on the motion preference and the page's visibility
+  //
+  function updateAnimationState() {
+    snowflakeContainer.style.display = enableAnimations ? "block" : "none";
+
+    let shouldAnimate = enableAnimations && document.visibilityState === "visible";
+
+    if (shouldAnimate && animationID === null) {
+      previousTime = undefined;
+      animationID = requestAnimationFrame(moveSnowflakes);
+    } else if (!shouldAnimate && animationID !== null) {
+      cancelAnimationFrame(animationID);
+      animationID = null;
+    }
+  }
+
+  //
+  // Responsible for moving each snowflake by calling its update function
+  //
+  function moveSnowflakes(currentTime) {
+    // the first frame after starting has no earlier frame to compare against
+    if (previousTime === undefined) {
+      previousTime = currentTime;
+    }
+
+    // how many 60fps frames' worth of time have passed since the last frame,
+    // capped at 3 so a hiccup doesn't make every snowflake jump
+    let delta = Math.min((currentTime - previousTime) / frameDuration, 3);
+    previousTime = currentTime;
+
+    // Reset the position of all the snowflakes to a new value
+    if (resetPosition) {
+      browserWidth = document.documentElement.clientWidth;
+      browserHeight = document.documentElement.clientHeight;
+
+      for (let snowflake of snowflakes) {
+        snowflake.xPos = getPosition(50, browserWidth);
+        snowflake.yPos = getPosition(50, browserHeight);
+      }
+
+      resetPosition = false;
+    }
+
+    for (let snowflake of snowflakes) {
+      snowflake.update(delta);
+    }
+
+    animationID = requestAnimationFrame(moveSnowflakes);
+  }
+
+  //
+  // This function returns a number between -offset and (size + offset)
+  //
+  function getPosition(offset, size) {
+    return Math.round(-1 * offset + Math.random() * (size + 2 * offset));
+  }
+
+  //
+  // Trigger a reset of all the snowflakes' positions
+  //
+  function setResetFlag(e) {
+    resetPosition = true;
+  }
+
+  //
+  // Kick everything off once the page's HTML has loaded
+  //
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup);
+  } else {
+    setup();
+  }
+</script>
+
+<head>
+    <title>Magic Reindeer Stables (Day 13)</title>
+    <link rel="stylesheet" href="cin.css">
+</head>
+
+<body>
+
+    <!--TITLE-->
+    <div id="title2">
+    <h1><u>Magic Reindeer Stables</u></h1>
+    <P><h1>(Day 13)</h1></P>
+    </div>
+    
+    <!--BODY/ABOUT-->
+    <div id="aboutheading">
+      <p> <b><u>Reindeer Stables</u></b></p>
+   </div>
+    <div id="aboutbody">
+       <p>A cosy and magical shelter where Santa’s reindeer live and rest throughout the year.
+         They are given plenty of food, fresh water and space to relax before preparing for their 
+         exciting Christmas Eve journey around the world.
+         The stables are kept warm, clean and comfortable so the reindeer are always ready to help Santa deliver presents!</p>
+  </div>
+
+  <!--JOKE OF THE DAY-->
+  <div id="jokeoftheday">
+    <p><u>Joke of the Day:</u></p>
+    </div>
+    <div id="jokeofthetext">  
+    <p>What do reindeer say before eliminating a defected reindeer?</p>  
+    <p>...This one's gonna <u>sleigh</u> you! (now laugh)</p>
+    </div>
+
+   <!--SFX-->
+   <div id="SFX">
+    <audio style="border-style:solid; border-radius: 52px; border-color:rgb(247, 161, 161); border-width: 5px;" controls >
+             <source src="bomboclat.mp3" type="audio/mp3">
+              Your browser does not support the audio element :(.
+              </audio>
+  </div>
+
+    <!--RETURN TO HOMEPAGE-->
+    <div id="linkreturn">
+      <p><a href="index.html" style="font-style:Courier, monospace; font-size: 30px; font-weight: bold; font-style: italic; color: #0b74d6; text-decoration: underline;">
+      Return to homepage?</a></p> 
+    </div>
+
+    <!--IMAGE-->
+    <div id="reindeer">
+    <img src="reindeer.jpg">
+    </div>
+    <div id="christmaswraith">
+    <img src="wreath.png">
+    </div>
+    <div id="christmaswraith2">
+    <img src="wreath.png">
+    </div>
+    <div id="christmaswraith3">
+    <img src="wreath.png">
+    </div>
+   <div id="christmaswraith4">
+    <img src="wreath.png">
+    </div>
+    <div id="christmaswraith5">
+    <img src="wreath.png">
+    </div>
+
+   <div id="reindeerdead">
+    <img src="DEADDEER.webp">
+    </div>
+    <div id="reindeerdead2">
+    <img src="DEADDEER.webp">
+    </div>
+
+
+    <div id="sackman">
+    <img src="pertubator.png">
+    </div>
+
+    <div id = "snowcollection">
+    <img src = "">
+    </div>
+
+</body>
+</html>

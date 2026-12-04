@@ -1,0 +1,82 @@
+
+body {background-image: url("reindeerstablebackground.jpg");
+background-size: 100%;}
+
+<!--DO NOT DELETE THIS IS THE BACKBONE OF MY WEBSITE FOR SOME REASON-->
+#title {text-align: center; border-radius: 6px; padding: 5px; font-family:Georgia, 'Times New Roman', Times, serif; margin: auto;}
+
+#title2 {text-align: center; border-radius: 25px; padding: 1px; width: 1000px; margin: auto; 
+        font-family: 'Snell Roundhand', 'Edwardian Script ITC', 'Kunstler Script', 'Palace Script MT', 'Apple Chancery', 'Brush Script MT', cursive; font-size: 27px; 
+        letter-spacing: 0.1em;
+        margin-top: 50;
+        background: linear-gradient(-45deg, #ee7752, #e7405c, hsl(147, 86%, 59%), #23d5ab);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        border-style: solid;
+        border-color:rgb(159, 207, 159);
+        border-width: 7px;}
+
+#aboutheading {font-size: 35px; font-style:oblique; background-color: bisque; margin-left: 40px; margin-top: 100px; padding-left: 40px; padding-bottom: 15px; border-radius: 10px;
+         letter-spacing: 0.05em; width: 500px; padding-top: 15px; height: 40px; align-items: center; display: flex; font-weight: bold;
+         margin-bottom: -3px; border-style:solid; border-color:#ee7752; border-width: 5px;}              
+              
+#aboutbody {font-size: 25px;
+    text-align:center; font-style: oblique; background-color: bisque; margin-left: 10px; margin-top: -10px;
+    padding-left: 10px; padding-right: 25px;padding-bottom: 40px; padding-top: 20px; border-radius: 15px;
+    letter-spacing: 0.01; width: 750px; height: 190px; display: block; justify-content: center; align-items: center;
+    text-align: center;border-style: solid;  border-width: 5px;  border-color: #ee7752;}
+
+#linkreturn {font-size: 25px; font-style:oblique; background-color: rgb(196, 192, 134); margin-left: 5px; margin-top: 50px; padding-left: 43px; padding-bottom: 25px;
+        border-radius: 40px; letter-spacing: 0.01; width: 500px; padding-top: 25px; height: 20px; align-items: center; display: flex;
+        border-style:solid; border-color:#23d5ab; border-width: 4px;
+        animation: gradient 15s ease infinite;
+        background-size: 400% 400%;
+        background: linear-gradient(-45deg, #47cd4d, #3ace96, hsl(129, 68%, 53%), #23d5ab);}
+
+#SFX {margin-top: 40px; margin-left: 25px;}
+
+#reindeer {position: absolute; bottom: -45px; right: 525px; z-index:-2;}
+#reindeer img{border-radius: 0px; border-style:solid; border-width: 5px;  width: 300px; height: 550px; object-fit: cover;
+border-image: linear-gradient(to right, green, yellow) 1;}
+
+#jokeoftheday {position: absolute; top: 350px; right: 105px; width: 300px; padding: 10px; padding-left:1px; height: 50px;
+    padding-bottom: 10px; background-color: bisque; border: 5px solid salmon; border-radius: 20px;
+    font-style:oblique; align-items: center; font-weight:bold; font-size: 35px; display: flex;
+    justify-content: center; }
+
+#jokeofthetext {position: absolute; top: 419px; right: 50px; width: 400px; padding: 10px; height: 50px;
+    padding-bottom: 200px; background-color: bisque; border: 5px solid salmon; border-radius: 20px; font-size: 25px;
+    font-style:oblique; align-items: center; display: block; text-align: center;
+    justify-content: center; padding-left: 10px;}
+
+#christmaswraith {position: absolute; bottom: 550px; margin-left: 30px;}
+#christmaswraith2 {position: absolute; bottom: 550px; margin-left: 1375px;}
+#christmaswraith2 img{width:250px;}
+#christmaswraith img{width:250px;}
+#christmaswraith3 {position: absolute; bottom: -50px; margin-left: 600px; z-index: -1;}
+#christmaswraith3 img{width:300px;}
+#christmaswraith4 {position: absolute; bottom: 400px; margin-left: 1000px; z-index: -1;}
+#christmaswraith4 img{width:300px;}
+#christmaswraith5 {position: absolute; bottom: -170px; margin-left: 1270px; z-index: 1;}
+#christmaswraith5 img{width:300px;}
+
+#reindeerdead{position: absolute; bottom: 575px; margin-left: 30px;}
+#reindeerdead2 {position: absolute; bottom: 575px; margin-left: 1375px;}
+#reindeerdead2 img{width:250px;}
+#reindeerdead img{width:250px;}
+
+#sackman img{width:250px; cursor:pointer;}
+#sackman {margin-left: 1300px; position: absolute; top: 680px; }
+
+background-color{}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }}
