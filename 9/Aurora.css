@@ -1,0 +1,174 @@
+
+* {
+    font-size: 5pt;
+}
+
+body {
+    background-image: url('AuroraBackground.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: bottom;
+    -webkit-text-fill-color: black;
+    
+}
+
+@font-face {
+    font-family: 'xmasfont';
+    src: url('ChristmasMallow.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'xmasfontsmall';
+    src: url('ChristmasMallowSmall.ttf') format('truetype');
+}
+
+
+#MerryChristmas {
+    font-family: 'xmasfont', arial;
+    font-size: 25pt;
+    display: flex;
+    justify-content: center;
+    background-color: #35ea84;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 700pt;
+    height: auto;
+    position: absolute;
+    left: 30%;
+}
+
+#Day {
+    font-family: 'xmasfontsmall', arial;
+    font-size: 14pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #41c7cd;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 300pt;
+    height: 60pt;
+    position: absolute;
+    left: 40%;
+    top: 140pt;
+}
+
+#Pic9 {
+    position: absolute;
+    top: 160pt;
+    left: calc(40% + 200pt);
+    width: auto;
+    height: 50pt;
+}
+
+#Joke {
+    font-family: 'xmasfontsmall', arial;
+    font-size: 14pt;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    background-color: #35ea84;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 370pt;
+    height: 200pt;
+    position: absolute;
+    top: 250pt;
+    left: 150pt;
+
+}
+
+#Answer {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    font-family: 'xmasfontsmall', arial;
+    font-size: 27pt;
+    background-color: #41c7cd;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 300pt;
+    height: 150pt;
+    position: absolute;
+    top: 470pt;
+    left: 180pt;
+    
+}
+
+#Pi {
+    position: absolute;
+    bottom: 55pt;
+    left: 430pt;
+    width: 55pt;
+    height: auto;
+}
+
+#Fact {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    text-align: center;
+    font-family: 'xmasfontsmall', arial;
+    font-size: 7pt;
+    background-color: #41c7cd;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 300pt;
+    height: 150pt;
+    position: absolute;
+    left: 50pt;
+    top: 40PT;
+}
+
+#Home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'xmasfontsmall', arial;
+    background-color: #41c7cd;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 150pt;
+    height: 50pt;
+    position: absolute;
+    right: 200pt;
+    top: 160pt;
+    text-decoration: none;
+}
+
+#Pic1 {
+    border: 3pt solid black;
+    border-radius: 10pt;
+    position: absolute;
+    top: 460pt;
+    right: 70pt;
+    width: 450pt;
+    height: auto;
+}
+
+#start {
+    font-family: 'xmasfontsmall', arial;
+    font-size: 15pt;
+    width: 300pt;
+    height: 150pt;
+    position: absolute;
+    top: 280pt;
+    right: 10%;
+    background-color: #35ea84;
+    border: 3pt solid black;
+    border-radius: 10pt;
+}
+
+#start:hover {
+    background-color: #66df9b;
+    
+}
