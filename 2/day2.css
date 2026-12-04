@@ -1,0 +1,172 @@
+body, html {
+    min-height: 100%;
+}
+
+body {
+    background: repeating-linear-gradient(
+        -45deg,
+        #222255 0pt,
+        #222255 30pt,
+        #343466 30pt,
+        #343466 60pt
+    );
+    background-size: 100% 100%;
+}
+
+#sand {
+    position: fixed;
+    bottom: -130pt;
+    right: 0;
+    width: 100%;
+}
+
+#moon {
+    display: inline-flex;
+    position: fixed;
+    top: 5pt;
+    right: 5pt;
+    width: 70pt;
+    height: 70pt;
+    background-color: #ffffb9;
+    border-radius: 35pt;
+}
+
+#rays {
+   display: inline-flex;
+    position: fixed;
+    top: -120pt;
+    right: -120pt;
+    width: 320pt;
+    height: 320pt;
+    background: radial-gradient(circle closest-side, rgba(255,255,201,0.7) 0%, rgba(255, 255, 201, 0) 100%);
+    border-radius: 160pt;
+}
+
+@font-face {
+    font-family: XMAS;
+    src: url(XMAS.otf);
+}
+
+h1 {
+    display: inline-flex;
+    background-color: #00a324;
+    height: 100pt;
+    width: 175pt;
+    padding: 5pt;
+    border-radius: 5pt;
+    justify-content: center;
+    align-items: center;
+    font-family: XMAS;
+    font-size: 50pt;
+}
+
+#joke {
+    visibility: hidden;
+}
+
+#Jokediv {
+    line-height: 5pt;
+    display: inline-block;
+    background-color: #00a324;
+    padding: 5pt;
+    border-radius: 5pt;
+}
+
+#sand, #moon, #rays, #oasis {
+    pointer-events: none;
+    z-index: -1;
+}
+
+p {
+    font-family: XMAS;
+    font-size: 30px;
+}
+
+#CC {
+    position: fixed;
+    bottom: 35pt;
+    left: 300pt;
+}
+
+#oasis {
+    position: fixed;
+    left: 30%;
+    bottom: -35pt;
+}
+
+#Song {
+    margin-top: 10pt;
+    display: block;
+    background-color: #00a324;
+    padding:1pt;
+    width: 300pt;
+    border-radius: 5pt;
+}
+
+#maths {
+    display: inline-flex;
+    background-color: #00a324;
+    position: absolute;
+    right: 40pt;
+    top: 200pt;
+    padding: 10pt;
+    border-radius: 5pt;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#resetsnow {
+    display: flex;
+    position: fixed;
+    top: 30pt;
+    right: 50%;
+    z-index: 4;
+    background-color: rgba(0, 163, 36, 0.5);
+    padding: 20pt;
+    height: 30pt;
+    justify-content: center;
+    align-items: center;
+}
+#resetsnow:hover {
+    background-color: rgba(0, 122, 27, 0.5);
+}
+
+#home {
+    font-family: XMAS;
+    display: block;
+    position: fixed;
+    top: 20pt;
+    right: 250pt;
+    background-color: rgba(0, 163, 36, 0.5);
+    padding:5pt;
+    width:100pt;
+    height:35pt;
+    text-decoration: none;
+    color: black;
+}
+
+#home:hover {
+    background-color: rgba(0, 122, 27, 0.5);
+}
+
+#Fact {
+    display: flex;
+    position: relative;
+    background-color: #00a324;
+    padding: 10pt;
+    border-radius: 10pt;
+    height: 200pt;
+    width: 300pt;
+    justify-content: center;
+    align-items: center;
+    left: 50%;
+    bottom: 200pt;
+}

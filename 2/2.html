@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <canvas id="Canvas"></canvas>
+        <script src="script.js"></script>
+        <title>S3 Advent - Day 2</title>
+        <link rel="stylesheet" href="day2.css">
+    </head>
+    <body>
+        
+        <header>
+            <h1>Day 2</h1>
+        </header>
+        <main>
+            <div id="Jokediv" onclick="Reveal()">
+                <p>What's Santa's Favourite type of joke?</p>
+                <p style="font-size: 15pt;">Click the box</p>
+                <p id="joke">An Absolute Cracker!</p>
+            </div>
+            <div id="Song">
+                <p>God Rest Ye Merry Gentlemen:</p>
+                <audio controls>
+                    <source src="GodRestYe.mp3" type="audio/mp3">
+                </audio>
+            </div>
+            <a id="home" href="index.html">Click Here To Go Back</a>
+            <div id="maths">
+                <img src="mathsxmas.png">
+            </div>
+            <div onclick="resetsnow()" id="resetsnow">
+                <p>Reset Snow</p>
+            </div>
+            <div id="Fact">
+                <p>The Wise Men travelled aproximately 10 kilometers to get from Jerusalem, where Herod was, to Bethlehem, where Jesus was born</p>
+            </div>
+        </main>
+        <div id="code">
+            <script>
+                const joke = document.getElementById('joke');
+
+                function Reveal() {
+                    joke.style.visibility='visible';
+                }
+
+            </script>
+        </div>
+        <div id="CC">
+            <img width="209" height="219" src="CC.png">
+        </div>
+        <div id="moon">
+        </div>
+        <div id="rays">
+        </div>
+        <div id="sand">
+            <img src="beach.png" width="100%">
+        </div>
+        <div id="oasis">
+            <img src="oasis.png" height="424" width="931">
+        </div>
+        
+    </body>
+</html>
