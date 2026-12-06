@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <canvas id="canvas"></canvas>
+        <link href="day8.css" rel="stylesheet">
+    </head>
+    <body>
+        <h1 id="Title">Day 8!</h1>
+        <div id="stockings">
+            <img onclick="Reveal1()" id="s1" width="400" height="400" style="top: 100pt; left: 27%;" class="stocking" src="stocking.png">
+            <img onclick="Reveal2()" id="s2" width="400" height="400" style="top: 100pt; left: 48%;" class="stocking" src="stocking.png">
+            <img onclick="Reveal3()" id="s3" width="400" height="400" style="top: 200pt; left: 10%;" class="stocking" src="stocking.png">
+            <img onclick="Reveal4()" id="s4" width="400" height="400" style="top: 200pt; left: 65%;" class="stocking" src="stocking.png">
+        </div>
+        <div onclick="HideAll()" id="Presents">
+            <div id="joke">
+                <p>Our fireplace has excellent holiday manners. It always keeps the conversation warm.</p>
+            </div>
+            <div id="fact">
+                <p>The idea of Santa coming down the chimney originates from the Norse god Odin, and the Italian christmas witch "La Befana"</p>
+            </div>
+            <div id="song">
+                <p>We Wish You a Merry Christmas </p>
+                <audio controls>
+                    <source src="WWYAMC.mp3" type="audio/mp3">
+                </audio>
+            </div>
+            <div id="img">
+                <img src="Image.jpg" height="80%" width="auto">
+            </div>
+        </div>
+        
+        <a id="exit" href="index.html">Climb Back out the Chimney</a>
+
+        <script src="stockings.js"></script> 
+        <script src="ash.js"></script>
+    </body>
+</html>

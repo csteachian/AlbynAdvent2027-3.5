@@ -1,0 +1,69 @@
+body {
+    background-image: url("fireplace.gif");
+    background-size: 100%;
+}
+body, html {
+    min-height: 100%;
+}
+@font-face {
+    font-family: Fire;
+    src: url(Fire.ttf);
+}
+
+* {
+    font-family: Fire;
+}
+
+#Title {
+    display: flex;
+    width: 10%;
+    height: 80pt;
+    font-size: 50pt;
+    background: linear-gradient(red 0%, orange 50%, yellow 100%);
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    position: absolute;
+    left: 20pt;
+    top: 20pt;
+    border-radius: 10pt;
+}
+
+.stocking {
+    position: absolute;
+    z-index: 5;
+    cursor: crosshair;
+}
+
+#joke, #fact, #song, #img {
+    visibility: hidden;
+    display: flex;
+    position: fixed;
+    top: 10%;
+    left: 10%;
+    height: 80%;
+    width: 80%;
+    background: repeating-linear-gradient(125deg, white 0pt, white 30pt, green 30pt, green 60pt, red 60pt, red 90pt);
+    z-index: 10;
+    font-size: 80pt;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+
+#exit {
+    font-family: Fire;
+    display: block;
+    position: fixed;
+    top: 20pt;
+    right: 250pt;
+    background-color: #ff0000;
+    padding:5pt;
+    width:100pt;
+    height:50pt;
+    text-decoration: none;
+    color: black;
+    border-radius: 5pt;
+    cursor: grab;
+    font-size: 20pt;
+}
