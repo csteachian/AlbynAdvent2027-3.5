@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 23: A Christmas Quilt of Stories</title>
+  <link rel="stylesheet" href="day23.css">
+</head>
+<body>
+  <h1>A Christmas Quilt of Stories</h1>
+  <div class="quilt" id="quilt"></div>
+
+  <!-- 🎵 PUT MUSIC FILE HERE -->
+  <audio id="joke-music" src="white_records-carol-of-the-bells-orchestral-christmas-background-music-for-video-171392.mp3" loop></audio>
+
+  <div class="modal-backdrop" id="modal" onclick="if(event.target===this)this.classList.remove('active')">
+    <div class="story-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 class="story-title" id="modal-title"></h2>
+      <img id="modal-img" src="" alt="" style="display:none;">
+
+      <!-- Fact Box for "The Choirboy's Lantern" -->
+      <div class="joke-box" id="fact-box" style="display:none;">
+        <p class="joke-question">My Tale</p>
+        <p class="joke-result revealed" id="fact-text" style="margin:0; font-family: Font2,sans-serif; font-weight: normal;"></p>
+      </div>
+
+      <!-- Joke & Music Box for Top-Left Patch -->
+      <div class="joke-box" id="joke-box" style="display:none;">
+        <p class="joke-question">What did the snowman say to the aggressive carrot?</p>
+        <p class="joke-result" id="joke-result"></p>
+        <div class="btn-row">
+          <button type="button" class="joke-btn" id="joke-btn">Reveal Answer</button>
+          <button type="button" class="music-btn" id="music-btn">Don't Click Me😭</button>
+        </div>
+      </div>
+
+      <button type="button" class="close-btn" id="close-btn" onclick="document.getElementById('modal').classList.remove('active')">Close</button>
+    </div>
+  </div>
+<a href="index.html" style="position: fixed; top: 1.5vw; right: 1.5vw; z-index: 1000; background-color: #8f2d2d; color: #fffdf7; text-decoration: none; font-family: Georgia, serif; font-weight: bold; font-size: 1.1vw; padding: 0.7vw 1.3vw; border-radius: 0.6vw; border: 0.16vw dashed rgba(255, 255, 255, 0.8); box-shadow: 0 0.3vw 0.8vw rgba(0, 0, 0, 0.25);">
+  ← Back to Calendar
+</a>
+  <script>
+    const topLeftJoke = { title: "The Joke of All trades", img: "images/story23.jpg", isJoke: true };
+    const rest = [
+      { title: "The Lantern in the Snow", img: "images/story1.jpg" },
+      { title: "The Clockmaker’s Robin", img: "images/story2.jpg" },
+      { title: "The Baker’s Secret Spice", img: "images/story3.jpg" },
+      { title: "The Lost Mitten", img: "images/story4.jpg" },
+      { title: "The Midnight Postbox", img: "images/story5.jpg" },
+      { title: "The Silver Bell of St. Nicholas", img: "images/story6.jpg" },
+      { title: "The Pinecone Orchestra", img: "images/story7.jpg" },
+      { title: "The Tailor’s Scraps", img: "images/story8.jpg" },
+      { title: "The Lighthouse Keeper’s Tree", img: "images/story9.jpg" },
+      { title: "The Frozen Pond Waltz", img: "images/story10.jpg" },
+      { title: "The Bookshop Cat", img: "images/story11.jpg" },
+      {
+        title: "The Albyn Student's Fact",
+        img: "images/story12.jpg",
+        fact: "Quilts were used as Armour for the Egyptians if Metal cost too much!" 
+      },
+      { title: "The Cinnamon Postcard", img: "images/story13.jpg" },
+      { title: "The Snowman’s Scarf", img: "images/story14.jpg" },
+      { title: "The Train Through the Pass", img: "images/story15.jpg" },
+      { title: "The Jam Jar Stars", img: "images/story16.jpg" },
+      { title: "The Violinist on the Bridge", img: "images/story17.jpg" },
+      { title: "The Sleigh in the Barn", img: "images/story18.jpg" },
+      { title: "The Orange and the Clove", img: "images/story19.jpg" },
+      { title: "The Shepherd’s Star", img: "images/story20.jpg" },
+      { title: "The Longest Night’s Fire", img: "images/story21.jpg" },
+      { title: "The Toymaker’s Last Brushstroke", img: "images/story22.jpg" },
+      { title: "The Final Stitch", img: "images/story24.jpg" }
+    ];
+
+    for (let i = rest.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [rest[i], rest[j]] = [rest[j], rest[i]];
+    }
+    const stories = [topLeftJoke, ...rest];
+
+    const colours = ["#8f2d2d", "#2d543e", "#263849", "#b88635", "#6b304a", "#3a6351", "#9e472a", "#34495e"];
+    const punchline = "“Get out of my face.”";
+    const misses = [
+      "Not quite! Try again.",
+      "Cold as snow—have another go!",
+      "The snowman isn't talking yet. Try again!",
+      "Frosty reception! Click again.",
+      "Almost! Give it another try.",
+      "No carrot luck this time—try again!"
+    ];
+
+    let lastColour = "", jokeRevealed = false, lastMiss = -1;
+    const jokeBox = document.getElementById('joke-box'), jokeResult = document.getElementById('joke-result'), jokeBtn = document.getElementById('joke-btn');
+    const factBox = document.getElementById('fact-box'), factText = document.getElementById('fact-text');
+    const audio = document.getElementById('joke-music'), musicBtn = document.getElementById('music-btn');
+
+    function playMusic() {
+      audio.play().then(() => { musicBtn.textContent = "Click Me If you Dare!"; }).catch(() => { musicBtn.textContent = "Click Me!"; });
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (audio.paused) playMusic();
+      else { audio.pause(); musicBtn.textContent = " Play Music"; }
+    });
+
+    jokeBtn.addEventListener('click', () => {
+      if (audio.paused) playMusic();
+      if (jokeRevealed) return;
+      if (Math.random() < (1 / 7)) {
+        jokeRevealed = true;
+        jokeResult.textContent = punchline;
+        jokeResult.classList.add('revealed');
+        jokeBtn.style.display = 'none';
+      } else {
+        let next;
+        do { next = Math.floor(Math.random() * misses.length); } while (next === lastMiss);
+        lastMiss = next;
+        jokeResult.textContent = misses[next];
+      }
+    });
+
+    const quilt = document.getElementById('quilt'), modal = document.getElementById('modal');
+    stories.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'patch';
+      let c;
+      do { c = colours[Math.floor(Math.random() * colours.length)]; } while (c === lastColour);
+      lastColour = c;
+      btn.style.backgroundColor = c;
+      btn.innerHTML = `<h2 class="patch-header">${s.title}</h2>`;
+      btn.addEventListener('click', () => {
+        document.getElementById('modal-title').textContent = s.title;
+        const img = document.getElementById('modal-img');
+        img.src = s.img;
+        img.alt = s.title;
+        img.style.display = s.img ? 'block' : 'none';
+        img.onerror = () => { img.style.display = 'none'; };
+
+        if (s.isJoke) {
+          jokeBox.style.display = 'block';
+          playMusic();
+        } else {
+          jokeBox.style.display = 'none';
+        }
+
+        if (s.fact) {
+          factText.textContent = s.fact;
+          factBox.style.display = 'block';
+        } else {
+          factBox.style.display = 'none';
+        }
+
+        modal.classList.add('active');
+        document.getElementById('close-btn').focus();
+      });
+      quilt.appendChild(btn);
+    });
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('active'); });
+
+    // Full-Page Snow & Ultra-Slow Bottom Buildup
+    (function createSnow() {
+      const style = document.createElement('style');
+      style.textContent = `
+        .snow-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; overflow: hidden; z-index: 9999; }
+        .snowflake { position: absolute; top: -5vh; color: #ffffff; user-select: none; text-shadow: 0 0 0.4vw rgba(0, 0, 0, 0.35); animation: snowfall linear infinite; }
+        @keyframes snowfall {
+          0% { transform: translateY(-5vh) translateX(0); }
+          50% { transform: translateY(50vh) translateX(2vw); }
+          100% { transform: translateY(105vh) translateX(-2vw); }
+        }
+        .snow-pile {
+          position: absolute; bottom: 0; left: -5vw; width: 110vw; height: 0vh;
+          background: linear-gradient(to bottom, #ffffff 0%, #eef5f9 100%);
+          border-radius: 50% 50% 0 0 / 2.2vw 2.2vw 0 0;
+          box-shadow: 0 -0.4vw 1.2vw rgba(255, 255, 255, 0.85), inset 0 0.4vw 0.8vw rgba(200, 220, 235, 0.4);
+          animation: snowAccumulate 300s ease-out forwards;
+        }
+        @keyframes snowAccumulate {
+          0% { height: 0vh; opacity: 0.4; }
+          10% { opacity: 1; }
+          100% { height: 6.5vh; opacity: 1; }
+        }
+      `;
+      document.head.appendChild(style);
+
+      const container = document.createElement('div');
+      container.className = 'snow-container';
+      document.body.appendChild(container);
+
+      const snowPile = document.createElement('div');
+      snowPile.className = 'snow-pile';
+      container.appendChild(snowPile);
+
+      const flakeSymbols = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < 65; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = flakeSymbols[Math.floor(Math.random() * flakeSymbols.length)];
+        flake.style.left = (Math.random() * 100) + 'vw';
+        flake.style.fontSize = (0.7 + Math.random() * 1.1) + 'vw';
+        flake.style.opacity = (0.45 + Math.random() * 0.55).toFixed(2);
+        flake.style.animationDuration = (6 + Math.random() * 9) + 's';
+        flake.style.animationDelay = (-Math.random() * 15) + 's';
+        container.appendChild(flake);
+      }
+    })();
+  </script>
+</body>
+</html>
