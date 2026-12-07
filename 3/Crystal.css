@@ -1,0 +1,182 @@
+body {
+    background-image: url('Background.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: bottom;
+    -webkit-text-fill-color: red;
+}
+
+@font-face {
+    font-family: 'candyfont';
+    src: url('candyfont.ttf') format('truetype');
+}
+
+#MerryChristmas {
+    font-family: 'candyfont', arial;
+    font-size: 70pt;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: white;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 600pt;
+    height: 100pt;
+    position: absolute;
+    left: 30%;
+}
+
+#Day {
+    font-family: 'candyfont', arial;
+    font-size: 50pt;
+    display: flex;
+    justify-content: center;
+    aligh-items: center;
+    text-align: center;
+    background-color: white;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 300pt;
+    height: 55pt;
+    position: absolute;
+    left: 40%;
+    top: 140pt;
+}
+
+#Joke {
+    font-family: 'candyfont', arial;
+    font-size: 25pt;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+    background-color: white;
+    padding: 2pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 370pt;
+    height: 130pt;
+    position: absolute;
+    bottom: 110pt;
+    left: 110pt;
+}
+
+#Answer {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    text-align: center;
+    font-family: 'candyfont', arial;
+    font-size: 20pt;
+    background-color: white;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 225pt;
+    height: 80pt;
+    position: absolute;
+    bottom: 2pt;
+    left: 180pt;
+    
+}
+
+#Fact {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    text-align: center;
+    font-family: 'candyfont', arial;
+    font-size: 25pt;
+    background-color: white;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 300pt;
+    height: 150pt;
+    position: absolute;
+    right: 120pt;
+    top: 210pt;
+}
+
+#Pick {
+    position: absolute;
+    bottom: 212pt;
+    left: 140pt;
+    width: 250pt;
+    height: auto;
+    rotate: -60deg;
+}
+
+#Quartz {
+    border: 3pt solid black;
+    border-radius: 10pt;
+    position: absolute;
+    bottom: 10pt;
+    right: 100pt;
+    width: 350pt;
+    height: auto;
+}
+
+#Home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: 'candyfont', arial;
+    font-size: 18pt;
+    background-color: white;
+    padding: 8pt;
+    border: 3pt solid black;
+    border-radius: 10pt;
+    width: 150pt;
+    height: 50pt;
+    position: absolute;
+    right: 43%;
+    bottom: 25pt;
+    text-decoration: none;
+}
+
+#start {
+    font-family: 'candyfont', arial;
+    font-size: 37pt;
+    width: 290pt;
+    height: 90pt;
+    position: absolute;
+    bottom: 130pt;
+    right: 39%;
+    background-color: white;
+    border: 3pt solid black;
+    border-radius: 10pt;
+}
+
+#Home:hover {
+    background-color: #b98aee;
+}
+
+#MerryChristmas:hover {
+    background-color: #b98aee;
+}
+
+#Day:hover {
+    background-color: #b98aee;
+}
+
+#Joke:hover {
+    background-color: #b98aee;
+}
+
+#Answer:hover {
+    background-color: #b98aee;
+}
+
+#Fact:hover {
+    background-color: #b98aee;
+}
+
+#start:hover {
+    background-color: #b98aee;
+}
